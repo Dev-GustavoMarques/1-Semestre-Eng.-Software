@@ -1,1 +1,73 @@
-# 1-Semestre-Eng.-Softaware
+# Engenharia de Software · 1º período
+
+> **EN:** Coursework from the first term of my Software Engineering degree at Uniceuma (2026):
+> Python fundamentals through object-oriented programming, and web fundamentals from semantic
+> HTML to asynchronous API calls.
+
+Entregas das disciplinas do 1º período de **Engenharia de Software**, em 2026. Cada disciplina é
+uma pasta, e cada entrega é uma subpasta `entregaN-tema/` com seu próprio README.
+
+## Destaques
+
+| Projeto | O que é | Stack |
+|---|---|---|
+| [**Sistema bancário em POO**](Desenvolvimento%20em%20Python/entrega6-poo-sistema-bancario/) | Herança, classe abstrata, `@property` com validação, polimorfismo e métodos especiais, com diagrama de classes | Python |
+| [**Análise de dados com regex**](Desenvolvimento%20em%20Python/entrega5-arquivos-regex-excecoes/) | Lê um CSV, valida e-mail, CPF, telefone, data e idade, e gera relatório com exceções personalizadas | Python |
+| [**CEP e Pokédex assíncronos**](Desenvolvimento%20para%20Web/entrega5-apis-assincronismo/) | `fetch` + `async/await` com os quatro estados de tela, timeout e proteção contra XSS | JavaScript, ViaCEP, PokéAPI |
+| [**Pokédex**](Desenvolvimento%20para%20Web/pokedex/) | Busca Pokémon por nome ou número, com sprite normal e *shiny*. Projeto extra, fora da lista de entregas | HTML, CSS, JavaScript |
+
+## Desenvolvimento em Python
+
+| Entrega | Tema | Destaque |
+|---|---|---|
+| [entrega1-fundamentos](Desenvolvimento%20em%20Python/entrega1-fundamentos/) | Variáveis, entrada e saída, operadores | 6 desafios (troco, média, conversor de tempo, desconto, par ou ímpar, inversor de nome) |
+| [entrega2-estruturas-controle](Desenvolvimento%20em%20Python/entrega2-estruturas-controle/) | `if`, `match`, laços | Cada desafio em Python e em **Portugol** (`.por`), para comparar a lógica |
+| [entrega3-modularizacao](Desenvolvimento%20em%20Python/entrega3-modularizacao/) | Funções e módulos | Calculadora e utilidades (`*args`, `**kwargs`) importadas por um script principal |
+| [entrega4-estruturas-dados](Desenvolvimento%20em%20Python/entrega4-estruturas-dados/) | Listas, conjuntos, tuplas | Cadastro de produtos com filtro, ordenação, categorias únicas e estatísticas |
+| [entrega5-arquivos-regex-excecoes](Desenvolvimento%20em%20Python/entrega5-arquivos-regex-excecoes/) | CSV, regex, exceções | Validação de e-mail, CPF, telefone e data, com duas exceções personalizadas |
+| [entrega6-poo-sistema-bancario](Desenvolvimento%20em%20Python/entrega6-poo-sistema-bancario/) | Orientação a objetos | Diagrama de classes e justificativa de cada decisão de modelagem |
+
+## Desenvolvimento para Web
+
+| Entrega | Tema | Destaque |
+|---|---|---|
+| [entrega1-estrutura-formulario](Desenvolvimento%20para%20Web/entrega1-estrutura-formulario/) | HTML semântico | Blog com artigos e formulário de inscrição com validação nativa |
+| [entrega2-estilizacao-formulario](Desenvolvimento%20para%20Web/entrega2-estilizacao-formulario/) | CSS e Flexbox | A mesma página, estilizada |
+| [entrega3-javascript-fundamentos](Desenvolvimento%20para%20Web/entrega3-javascript-fundamentos/) | JavaScript básico | Variáveis, funções e controle de fluxo, com `TypeError` e `ReferenceError` provocados de propósito |
+| [entrega4-arrays-dom-eventos](Desenvolvimento%20para%20Web/entrega4-arrays-dom-eventos/) | Arrays e DOM | `map`/`filter`/`reduce` e *event delegation* |
+| [entrega5-apis-assincronismo](Desenvolvimento%20para%20Web/entrega5-apis-assincronismo/) | APIs e `async/await` | ViaCEP e PokéAPI com estados de carregando, erro, vazio e sucesso |
+| [pokedex](Desenvolvimento%20para%20Web/pokedex/) | Projeto extra | Pokédex em JavaScript puro, com sprite normal e *shiny* |
+
+## Como rodar
+
+- **Python:** `python <arquivo>.py` dentro da pasta da entrega (Python 3.10 ou mais novo, por causa
+  do `match/case` da entrega 2). As entregas 3 e 5 usam arquivos vizinhos (módulos e `dados.csv`),
+  então rode de dentro da pasta.
+- **Web (entregas 1, 2, 4 e 5, e Pokédex):** abra o `index.html` no navegador. Nas entregas 4 e 5,
+  deixe o Console aberto (F12). A entrega 5 e a Pokédex precisam de internet.
+- **JavaScript no Node (entregas 3 e 4):** `node bloco_1.js` dentro da pasta. Os blocos 1 e 2 da
+  entrega 3 terminam com um erro proposital.
+
+## Estrutura
+
+```
+.
+├── Desenvolvimento em Python/
+│   ├── entrega1-fundamentos/
+│   ├── entrega2-estruturas-controle/
+│   ├── entrega3-modularizacao/
+│   ├── entrega4-estruturas-dados/
+│   ├── entrega5-arquivos-regex-excecoes/
+│   └── entrega6-poo-sistema-bancario/
+└── Desenvolvimento para Web/
+    ├── entrega1-estrutura-formulario/
+    ├── entrega2-estilizacao-formulario/
+    ├── entrega3-javascript-fundamentos/
+    ├── entrega4-arrays-dom-eventos/
+    ├── entrega5-apis-assincronismo/
+    └── pokedex/
+```
+
+## Autor
+
+Gustavo Marques · [github.com/Dev-GustavoMarques](https://github.com/Dev-GustavoMarques)
