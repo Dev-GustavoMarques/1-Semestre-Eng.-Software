@@ -3,8 +3,9 @@
 #
 # O CI (.github/workflows/ci.yml) roda "ruff check" e este arquivo diz QUAIS
 # regras valem. Sem ele, o ruff usa as regras padrão da versão instalada, que
-# reclamam de estilo (ordem de imports, "pass" desnecessário...) e fariam o CI
-# falhar em código que funciona.
+# podem mudar de uma versão para outra. Na versão que testei, elas reclamavam
+# de estilo (ordem de imports, "pass" desnecessário...) e fariam o CI falhar em
+# código que funciona.
 #
 # Para rodar na sua máquina:  pip install ruff   e depois   ruff check .
 # ============================================================================
