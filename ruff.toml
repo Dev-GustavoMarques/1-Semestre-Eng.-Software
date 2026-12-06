@@ -1,0 +1,8 @@
+# Só regras que apontam erro de verdade: E9 (sintaxe) e F (pyflakes: variável
+# indefinida, import não usado, etc.). Regras de estilo ficam de fora de propósito.
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# As variáveis abaixo são atribuídas só para provocar a exceção de propósito.
+"Desenvolvimento em Python/entrega6-poo-sistema-bancario/sistema_bancario.py" = ["F841"]
