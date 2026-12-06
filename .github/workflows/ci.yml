@@ -1,27 +1,66 @@
+# ============================================================================
+# CI (integração contínua) deste repositório.
+#
+# O que é: um conjunto de verificações automáticas que o GitHub roda em um
+# servidor dele, sem você fazer nada. Se alguma falhar, aparece um X vermelho
+# no commit ou no pull request.
+#
+# O que verifica (3 jobs independentes, rodam ao mesmo tempo):
+#   1. ruff     -> procura erros reais em arquivos Python
+#   2. links    -> confere se os links dos README.md estão funcionando
+#   3. segredos -> procura senha, token ou chave enviados por engano
+#
+# O que NÃO verifica: se a lógica do código está certa. Para isso seriam
+# necessários testes (pytest), que ainda não existem aqui.
+# ============================================================================
+
+# Nome que aparece na aba "Actions" do GitHub.
 name: CI
 
+# QUANDO o workflow roda:
 on:
+  # a cada push na branch main
   push:
     branches: [main]
+  # a cada pull request (antes de você mesclar, que é o momento mais útil)
   pull_request:
+  # toda segunda-feira às 12:00 UTC (9h em São Luís). Serve para os links:
+  # um site pode sair do ar mesmo sem você ter feito nenhum commit novo.
   schedule:
-    # Links externos quebram com o tempo, mesmo sem commit novo.
     - cron: "0 12 * * 1"
+  # permite rodar à mão pelo botão "Run workflow" na aba Actions
   workflow_dispatch:
 
+# PERMISSÕES do workflow. "contents: read" = só pode LER o repositório.
+# Menos permissão = menos estrago se algo der errado.
 permissions:
   contents: read
 
 jobs:
+  # --------------------------------------------------------------------------
+  # JOB 1: ruff (linter de Python)
+  # Lê os .py sem executá-los e avisa de erro de sintaxe, variável indefinida
+  # e import sobrando. As regras ficam no arquivo ruff.toml, na raiz.
+  # --------------------------------------------------------------------------
   ruff:
     name: Lint Python (ruff)
+    # tipo de máquina que o GitHub empresta: um Linux (Ubuntu) novo e limpo
     runs-on: ubuntu-latest
     steps:
+      # baixa o código do repositório para dentro da máquina
       - uses: actions/checkout@v4
+      # instala e roda o ruff (ação oficial da empresa que faz o ruff)
       - uses: astral-sh/ruff-action@v3
         with:
+          # "check" = verificar; o formato "github" faz o erro aparecer
+          # marcado na linha exata do arquivo no pull request
           args: "check --output-format=github"
 
+  # --------------------------------------------------------------------------
+  # JOB 2: links (lychee)
+  # Abre todos os links dos arquivos .md. Link relativo (para outra pasta) é
+  # conferido no repositório; link externo (https://...) é aberto de verdade.
+  # --------------------------------------------------------------------------
   links:
     name: Links dos READMEs (lychee)
     runs-on: ubuntu-latest
@@ -29,20 +68,37 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          # 429 = o site pediu para esperar; não é link quebrado.
+          # Opções do lychee (o ">-" abaixo junta as linhas em uma só):
+          #   --no-progress         não imprime barra de progresso no log
+          #   --max-retries 2       tenta de novo até 2 vezes antes de falhar
+          #   --accept 200,429      200 = OK. 429 = "muitos pedidos, espere";
+          #                         o site está vivo, então não conta como
+          #                         link quebrado
+          #   --exclude-path        ignora a pasta node_modules, se existir
+          #   './**/*.md'           confere todos os .md em qualquer pasta
           args: >-
             --no-progress --max-retries 2 --accept 200,429
             --exclude-path node_modules
             './**/*.md'
+          # se existir link quebrado, o job fica vermelho
           fail: true
 
+  # --------------------------------------------------------------------------
+  # JOB 3: segredos (gitleaks)
+  # O repositório é PÚBLICO, então qualquer senha ou token enviado fica
+  # visível para todos. O gitleaks procura esses padrões em todo o histórico.
+  # --------------------------------------------------------------------------
   segredos:
     name: Segredos (gitleaks)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          # baixa o histórico COMPLETO, e não só o último commit. Sem isso, um
+          # segredo apagado em um commit antigo passaria despercebido.
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v2
         env:
+          # token temporário que o GitHub cria sozinho a cada execução, usado
+          # pelo gitleaks para ler o pull request. Não é uma senha sua.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
