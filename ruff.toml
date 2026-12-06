@@ -1,8 +1,24 @@
-# Só regras que apontam erro de verdade: E9 (sintaxe) e F (pyflakes: variável
-# indefinida, import não usado, etc.). Regras de estilo ficam de fora de propósito.
+# ============================================================================
+# Configuração do ruff, o verificador (linter) de código Python.
+#
+# O CI (.github/workflows/ci.yml) roda "ruff check" e este arquivo diz QUAIS
+# regras valem. Sem ele, o ruff usa as regras padrão da versão instalada, que
+# reclamam de estilo (ordem de imports, "pass" desnecessário...) e fariam o CI
+# falhar em código que funciona.
+#
+# Para rodar na sua máquina:  pip install ruff   e depois   ruff check .
+# ============================================================================
+
 [lint]
+# Só duas famílias de regras, as que apontam ERRO de verdade:
+#   E9 = erros de sintaxe e de execução (ex.: parêntese sem fechar)
+#   F  = pyflakes: variável não definida, import não usado, etc.
+# Regras de estilo ficam de fora de propósito.
 select = ["E9", "F"]
 
 [lint.per-file-ignores]
-# As variáveis abaixo são atribuídas só para provocar a exceção de propósito.
+# F841 = "variável atribuída e nunca usada". Neste arquivo isso é proposital:
+# o código cria conta_nova e conta_abstrata só para provocar a exceção que o
+# exercício quer demonstrar. O resultado nunca é usado, e está certo assim.
+# A exceção vale só para este arquivo; nos demais, F841 continua ativa.
 "Desenvolvimento em Python/entrega6-poo-sistema-bancario/sistema_bancario.py" = ["F841"]
