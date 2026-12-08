@@ -2,7 +2,7 @@
 
 > **EN:** Coursework from the first term of my Software Engineering degree at Uniceuma (2026):
 > Python fundamentals through object-oriented programming, and web fundamentals from semantic
-> HTML to asynchronous API calls.
+> HTML to asynchronous API calls, and React interfaces.
 
 Entregas das disciplinas do 1º período de **Engenharia de Software**, em 2026. Cada disciplina é
 uma pasta, e cada entrega é uma subpasta `entregaN-tema/` com seu próprio README.
@@ -38,6 +38,19 @@ uma pasta, e cada entrega é uma subpasta `entregaN-tema/` com seu próprio READ
 | [entrega5-apis-assincronismo](Desenvolvimento%20para%20Web/entrega5-apis-assincronismo/) | APIs e `async/await` | ViaCEP e PokéAPI com estados de carregando, erro, vazio e sucesso |
 | [pokedex](Desenvolvimento%20para%20Web/pokedex/) | Projeto extra | Pokédex em JavaScript puro, com sprite normal e *shiny* |
 
+## Desenvolvimento de Interfaces Dinâmicas e Reativas
+
+| Entrega | Tema |
+|---|---|
+| [entrega1-fundamentos-componentes](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega1-fundamentos-componentes/) | Fundamentos de React e componentes |
+| [entrega2-design-system-tailwind](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega2-design-system-tailwind/) | Design system com Tailwind |
+| [entrega3-estado-carrinho](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega3-estado-carrinho/) | Interatividade e useState |
+| [entrega4-lifting-state-useeffect](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega4-lifting-state-useeffect/) | Lifting state up e useEffect |
+| [entrega5-react-router](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega5-react-router/) | React Router e SPA |
+| [entrega6-consumo-api](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega6-consumo-api/) | Consumo de API pública |
+| [entrega7-projeto-final-parcial](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega7-projeto-final-parcial/) | Entrega parcial do projeto final |
+| [entrega8-projeto-final](Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega8-projeto-final/) | Deploy e documentação |
+
 ## Como rodar
 
 - **Python:** `python <arquivo>.py` dentro da pasta da entrega (Python 3.10 ou mais novo, por causa
@@ -45,6 +58,7 @@ uma pasta, e cada entrega é uma subpasta `entregaN-tema/` com seu próprio READ
   então rode de dentro da pasta.
 - **Web (entregas 1, 2, 4 e 5, e Pokédex):** abra o `index.html` no navegador. Nas entregas 4 e 5,
   deixe o Console aberto (F12). A entrega 5 e a Pokédex precisam de internet.
+- **React:** `npm install` e `npm run dev` dentro da pasta da entrega (Node.js 22.12 ou mais novo).
 - **JavaScript no Node (entregas 3 e 4):** `node bloco_1.js` dentro da pasta. Os blocos 1 e 2 da
   entrega 3 terminam com um erro proposital.
 
@@ -52,6 +66,15 @@ uma pasta, e cada entrega é uma subpasta `entregaN-tema/` com seu próprio READ
 
 ```
 .
+├── Desenvolvimento de Interfaces Dinâmicas e Reativas/
+│   ├── entrega1-fundamentos-componentes/
+│   ├── entrega2-design-system-tailwind/
+│   ├── entrega3-estado-carrinho/
+│   ├── entrega4-lifting-state-useeffect/
+│   ├── entrega5-react-router/
+│   ├── entrega6-consumo-api/
+│   ├── entrega7-projeto-final-parcial/
+│   └── entrega8-projeto-final/
 ├── Desenvolvimento em Python/
 │   ├── entrega1-fundamentos/
 │   ├── entrega2-estruturas-controle/

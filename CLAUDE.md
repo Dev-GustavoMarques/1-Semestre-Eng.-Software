@@ -21,12 +21,14 @@ pessoais ou arquivos privados.
 ```
 Desenvolvimento em Python/entregaN-tema/
 Desenvolvimento para Web/entregaN-tema/
+Desenvolvimento de Interfaces Dinâmicas e Reativas/entregaN-tema/
 ```
 
 - Uma pasta por disciplina e uma subpasta por entrega, com o nome `entregaN-tema` em minúsculas
   e com hífens.
 - Arquivos em `snake_case`, sem espaços nem acentos (`desafio_1_calculadora_troco.py`,
   `bloco_1.js`). Páginas web se chamam `index.html`.
+- Em React, componentes usam `PascalCase` (`Header.jsx`) e cada entrega é um projeto Vite próprio.
 - Cada entrega tem um `README.md`. O README da raiz tem uma tabela por disciplina com link para
   cada entrega.
 
@@ -58,5 +60,6 @@ execução real.
 - Python 3.10 ou mais novo (a entrega 2 usa `match/case`). Rodar de dentro da pasta da entrega,
   porque as entregas 3 e 5 usam arquivos vizinhos.
 - Web: abrir o `index.html` no navegador. A entrega 5 e a Pokédex precisam de internet.
+- React: `npm install`, `npm run lint` e `npm run build` dentro da pasta da entrega.
 - JavaScript puro: `node bloco_1.js`. Os blocos 1 e 2 da entrega 3 terminam com erro
   proposital.
