@@ -4,13 +4,35 @@
 
 ## Deploy
 
-Ainda não publicado.
+**Acesse:** <https://pokeguiagustavo.vercel.app>
 
-Na Vercel: importe este repositório e, em **Root Directory**, selecione `Desenvolvimento de Interfaces Dinâmicas e Reativas/entrega8-projeto-final`. O Vite é detectado automaticamente.
+Publicado na Vercel.
 
 ## Telas
 
-Prints de desktop e celular pendentes: serão tirados da versão publicada, com os dados reais da API.
+### Desktop
+
+**Início**
+
+![Início no computador](prints/desktop-inicio.png)
+
+**Lista de Pokémons**
+
+![Lista de Pokémons no computador](prints/desktop-lista.png)
+
+**Detalhes**
+
+![Detalhes no computador](prints/desktop-detalhes.png)
+
+**Sobre**
+
+![Sobre no computador](prints/desktop-sobre.png)
+
+### Celular
+
+| Início | Lista de Pokémons | Detalhes | Sobre |
+|---|---|---|---|
+| <img src="prints/celular-inicio.jpg" alt="Início no celular" width="200"> | <img src="prints/celular-lista.jpg" alt="Lista de Pokémons no celular" width="200"> | <img src="prints/celular-detalhes.jpg" alt="Detalhes no celular" width="200"> | <img src="prints/celular-sobre.jpg" alt="Sobre no celular" width="200"> |
 
 ## Arquivos
 
